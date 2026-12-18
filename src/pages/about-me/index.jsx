@@ -1,6 +1,36 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Head from "next/head";
 import Header from "../../components/Header";
+import SocialLinks from "../../components/SocialLinks";
+import BgDecor from "../../components/BgDecor";
+
+const EXPERIENCE = [
+  {
+    title: "Procedural Modeling Team Lead",
+    company: "capoom",
+    dates: "Apr 2023 – Feb 2025",
+  },
+  {
+    title: "Software Engineer",
+    company: "capoom",
+    dates: "Jan 2023 – Mar 2023",
+  },
+  {
+    title: "Game Developer",
+    company: "Reboot Interactive",
+    dates: "Aug 2020 – Jan 2023",
+  },
+  {
+    title: "Social Media Director",
+    company: "ÜNOG",
+    dates: "May 2020 – Feb 2021",
+  },
+  {
+    title: "Social Media Coordinator",
+    company: "ÜNOG",
+    dates: "Sep 2019 – May 2020",
+  },
+];
 
 export default function AboutMe() {
   const [showGoTop, setShowGoTop] = useState(false);
@@ -34,66 +64,8 @@ export default function AboutMe() {
       </Head>
       <div className="page-wrapper">
         <div className="bg-container about-me">
-          <div className="social-icons-desktop">
-            <a
-              href="/ekin-nohutcu-cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="/images/icons/cv.svg" alt="CV (PDF)" />
-            </a>
-            <a
-              href="https://github.com/ekinnohutcu"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/github.webp" alt="github icon" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ekinnohutcu/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/linkedin.webp" alt="linkedin icon" />
-            </a>
-            <a
-              href="mailto:ekinnohutc@gmail.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/email.webp" alt="email icon" />
-            </a>
-          </div>
-          <div className="social-icons-mobile">
-            <a
-              href="/ekin-nohutcu-cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="/images/icons/cv.svg" alt="CV (PDF)" />
-            </a>
-            <a
-              href="https://github.com/ekinnohutcu"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/github.webp" alt="github icon" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ekinnohutcu/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/linkedin.webp" alt="linkedin icon" />
-            </a>
-            <a
-              href="mailto:ekinnohutc@gmail.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/email.webp" alt="email icon" />
-            </a>
-          </div>
+          <SocialLinks />
+          <BgDecor start={2300} />
           <div className="content-wrapper">
             <Header />
             <div className="page-title">
@@ -197,6 +169,26 @@ export default function AboutMe() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div className="education-section experience-section">
+              <div className="section-header">
+                <span>#</span>experience
+                <span className="line"></span>
+              </div>
+              {EXPERIENCE.map((exp) => (
+                <Fragment key={`${exp.title}-${exp.company}`}>
+                  <div className="education-item desktop-only">
+                    {exp.title} | {exp.company} ({exp.dates})
+                  </div>
+                  <div className="education-item mobile-only">
+                    <div className="education-item-text">{exp.title}</div>
+                    <div className="education-item-text">
+                      {exp.company} ({exp.dates})
+                    </div>
+                  </div>
+                </Fragment>
+              ))}
             </div>
 
             <div className="education-section">

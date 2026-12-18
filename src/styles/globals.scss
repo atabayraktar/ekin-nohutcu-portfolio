@@ -275,7 +275,81 @@ a {
   }
 }
 
+// ── Sidebar credit ("made by ata") ───────────────────────────────────
+.social-credit {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  .made-by-ata {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-items: center;
+    font-size: 11px;
+    color: #abb2bf;
+    white-space: nowrap;
+  }
+}
+
+// ── Background continuation (shapes below the background image) ─────
+.page-wrapper .bg-container .bg-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  display: none;
+  @media (min-width: 1240px) {
+    display: block;
+  }
+}
+.page-wrapper .bg-container .content-wrapper {
+  z-index: 1;
+}
+.page-wrapper .bg-container .social-icons-desktop {
+  z-index: 2;
+}
+.bg-decor-item {
+  position: absolute;
+  line-height: 0;
+}
+.bg-decor-stroke {
+  fill: none;
+  stroke: #abb2bf;
+  stroke-width: 1;
+  opacity: 0.55;
+  &.accent {
+    stroke: #ae85f2;
+    opacity: 0.75;
+  }
+}
+.bg-decor-dot {
+  fill: #abb2bf;
+  opacity: 0.6;
+}
+
 // ── Visual enhancements ─────────────────────────────────────────────
+
+// Social icons: soft purple glow instead of a bare scale
+.social-icons-desktop a,
+.social-icons-mobile a {
+  border-radius: 6px;
+  &:focus-visible {
+    outline: 1px solid #ae85f2;
+    outline-offset: 3px;
+  }
+  img {
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out !important;
+  }
+  &:hover img {
+    filter: drop-shadow(0 0 6px rgba(174, 133, 242, 0.55));
+  }
+}
+
+// Keyboard focus that matches the accent color
+a:focus-visible {
+  outline: 1px solid #ae85f2;
+  outline-offset: 3px;
+}
 
 ::selection {
   background-color: rgba(174, 133, 242, 0.28);

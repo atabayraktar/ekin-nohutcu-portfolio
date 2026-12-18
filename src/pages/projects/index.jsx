@@ -2,6 +2,8 @@ import { useEffect, useState, useCallback } from "react";
 import useBodyScrollLock from "../../hooks/useBodyScrollLock";
 import Head from "next/head";
 import Header from "../../components/Header";
+import SocialLinks from "../../components/SocialLinks";
+import BgDecor from "../../components/BgDecor";
 import ProjectCardMini from "../../components/ProjectCardMini";
 import ProjectCardBig from "../../components/ProjectCardBig";
 import Portal from "../../components/Portal";
@@ -55,66 +57,8 @@ export default function Projects({ projects }) {
       </Head>
       <div className="page-wrapper">
         <div className="bg-container projects">
-          <div className="social-icons-desktop">
-            <a
-              href="/ekin-nohutcu-cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="/images/icons/cv.svg" alt="CV (PDF)" />
-            </a>
-            <a
-              href="https://github.com/ekinnohutcu"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/github.webp" alt="github icon" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ekinnohutcu/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/linkedin.webp" alt="linkedin icon" />
-            </a>
-            <a
-              href="mailto:ekinnohutc@gmail.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/email.webp" alt="email icon" />
-            </a>
-          </div>
-          <div className="social-icons-mobile">
-            <a
-              href="/ekin-nohutcu-cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="/images/icons/cv.svg" alt="CV (PDF)" />
-            </a>
-            <a
-              href="https://github.com/ekinnohutcu"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/github.webp" alt="github icon" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/ekinnohutcu/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/linkedin.webp" alt="linkedin icon" />
-            </a>
-            <a
-              href="mailto:ekinnohutc@gmail.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/images/icons/email.webp" alt="email icon" />
-            </a>
-          </div>
+          <SocialLinks />
+          <BgDecor start={2609} />
           <div className="content-wrapper">
             <Header />
             <div className="page-title">

@@ -179,6 +179,12 @@
       color: #abb2bf;
       width: max-content;
     }
+    &.experience-section .education-item {
+      margin-bottom: 30px;
+      @include mobile {
+        margin-bottom: 16px;
+      }
+    }
     @include mobile {
       .education-item {
         width: auto;
